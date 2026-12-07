@@ -10,6 +10,7 @@ import type {
 } from "@/lib/state/slices/office/types";
 import { useResponsiveBreakpoint } from "@/hooks/use-responsive-breakpoint";
 import { useAppStore } from "@/components/state-provider";
+import { TaskListRows } from "@/components/task-list-layout";
 import { EmptyState } from "../components/shared/empty-state";
 import { TaskRow } from "./task-row";
 import { FALLBACK_COLUMNS, TaskBoard } from "./task-board";
@@ -67,7 +68,7 @@ function IssueListView({
   }
 
   return (
-    <div className="divide-y divide-border/70">
+    <TaskListRows>
       {flatNodes.map((node) => (
         <TaskRow
           key={node.task.id}
@@ -82,7 +83,7 @@ function IssueListView({
           onTaskPatch={onTaskPatch}
         />
       ))}
-    </div>
+    </TaskListRows>
   );
 }
 

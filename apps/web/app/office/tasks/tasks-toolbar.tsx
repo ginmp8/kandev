@@ -247,7 +247,10 @@ export function TasksToolbar({
     filters.projectIds.length;
 
   return (
-    <div className="flex flex-col gap-2 md:flex-row md:items-center">
+    <div
+      className="mb-4 flex flex-col gap-2 md:flex-row md:items-center"
+      data-testid="office-task-toolbar"
+    >
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <TaskSearchField value={searchValue} onChange={handleSearchInput} />
         {isMobile ? (
