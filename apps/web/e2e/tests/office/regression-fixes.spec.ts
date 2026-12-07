@@ -1,5 +1,6 @@
 import { test, expect } from "../../fixtures/office-fixture";
 import { waitForHttp } from "../../helpers/causal-waits";
+import { requireBox } from "../../helpers/layout-assertions";
 import { closeTaskListingPanel, openTaskListingPanel } from "../../helpers/task-listing-toolbar";
 
 /**
@@ -111,7 +112,7 @@ test.describe("Office regression net", () => {
     expect(fetched).toBeTruthy();
   });
 
-  test("task detail page renders the topbar breadcrumb", async ({
+  test("task detail renders its breadcrumb and starts at the title", async ({
     testPage,
     apiClient,
     officeSeed,
@@ -124,6 +125,10 @@ test.describe("Office regression net", () => {
     const task = await apiClient.createTask(officeSeed.workspaceId, "Topbar visible task", {
       workflow_id: officeSeed.workflowId,
     });
+    const updated = await apiClient.rawRequest("PATCH", `/api/v1/office/tasks/${task.id}`, {
+      status: "in_review",
+    });
+    expect(updated.ok).toBe(true);
 
     await testPage.goto(`/office/tasks/${task.id}`);
 
@@ -138,6 +143,13 @@ test.describe("Office regression net", () => {
         name: /^Tasks$/,
       }),
     ).toBeVisible();
+    const detail = testPage.getByTestId("office-simple-task-detail");
+    const body = detail.getByTestId("office-task-body-content");
+    await expect(body.getByTestId("office-task-title")).toHaveText("Topbar visible task");
+    const detailBounds = await requireBox(detail, "Office detail");
+    const bodyBounds = await requireBox(body, "Office task content");
+    expect(bodyBounds.y - detailBounds.y).toBeLessThanOrEqual(2);
+    await expect(detail.getByTestId("status-picker-trigger")).toContainText("In Review");
   });
 
   test("agent detail page renders an initials avatar (no generic robot icon)", async ({

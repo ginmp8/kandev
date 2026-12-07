@@ -117,7 +117,7 @@ test("groups studio projects and restores the filtered, sorted task list after r
     await groupBy("priority");
     const priorityLabels = page
       .getByTestId("office-task-grouped-list-priority")
-      .locator(":scope > section [data-testid^='office-task-group-toggle-'] > span:nth-child(2)");
+      .locator("[data-testid^='office-task-group-name-priority-']");
     await expect(priorityLabels).toHaveText(["High", "Medium", "Low"]);
     await page.screenshot({
       animations: "disabled",
