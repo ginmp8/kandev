@@ -31,7 +31,7 @@ Office owns the task workspace because it presents Office status, relationships,
 #### Acceptance criteria
 
 - **AC-OFFICE-TASK-WORKSPACE-002.1:** The Office list shall support None, Status, Priority, Assignee, Project, and Parent grouping. Group headings shall identify the group and count matching loaded tasks.
-- **AC-OFFICE-TASK-WORKSPACE-002.2:** Groups shall collapse independently. Group headings and task rows shall use single dividers, with disclosure controls beside their titles. When nesting is enabled, children stay with their visible parent. Parent grouping shall list children under their parent and place unparented tasks in a separate group.
+- **AC-OFFICE-TASK-WORKSPACE-002.2:** Groups shall collapse independently. Group headings and task rows shall use single dividers, with disclosure controls beside their titles. When nesting is enabled, children shall nest beneath visible parents in the same group. Parent grouping shall list children under their parent and place unparented tasks in a separate group.
 - **AC-OFFICE-TASK-WORKSPACE-002.3:** When a user filters, searches, or loads more tasks, the list shall recompute groups from matching loaded tasks. Counts shall identify their scope when more pages exist.
 - **AC-OFFICE-TASK-WORKSPACE-002.4:** An authorized user shall be able to change priority or project from a row without opening the task. Success shall update the group. Failure shall show an error and restore the row.
 - **AC-OFFICE-TASK-WORKSPACE-002.5:** An eligible group or board column shall offer Add task with its valid defaults. When required data is missing, the user shall supply it in the standard task form.

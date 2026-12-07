@@ -59,9 +59,11 @@ An assignment wake requires a workflow step that permits automatic agent start a
 
 ## Find and follow work
 
-Open **Tasks** and choose **Board** or **List** with the toolbar icons. Use **Filter** to narrow the results and **Display** to change grouping, sorting, and nesting. **Show system tasks** includes internal work such as channel tasks. On a phone, tap the **View settings** icon to find these controls.
+Open **Tasks** and choose **Board** or **List** with the toolbar icons. Use **Filter** to narrow results by project, status, or priority. Kandev saves your filters for each workspace and applies them to both views as you load more tasks.
 
-In **List**, group by priority or project to see how many loaded tasks are in each group. Change a task's priority or project in its row on desktop. On a phone, tap the row's **Properties** button to edit these fields. Use the plus button in a group heading to carry its priority or project into the creation dialog.
+Use **Display** to set grouping, sorting, and nesting. The browser remembers these choices and your view for each workspace. **Show system tasks** includes internal work such as channel tasks. On a phone, tap **View settings** to find these controls.
+
+In **List**, each group shows a count of loaded tasks. Subtasks nest under a parent in the same group. Change priority or project in the desktop row or tap its **Properties** icon on a phone. Use the plus button in a group heading to carry its priority or project into the creation dialog.
 
 ![Office task board grouping customer portal tasks into Todo, In Progress, and In Review status columns](../screenshots/office-task-board.png)
 

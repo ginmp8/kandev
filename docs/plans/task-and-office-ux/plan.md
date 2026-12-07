@@ -325,6 +325,7 @@ Managed Playwright passed 153 desktop and 62 phone cases, including the targeted
 The specification and public documentation checks passed. The PR documentation validator accepted all eight work orders.
 The review follow-up passed 54 targeted unit tests, 48 desktop browser cases, and 41 phone browser cases.
 The compact-list follow-up passed 20 targeted unit tests, 36 desktop browser cases, and 22 phone browser cases.
+After bringing in workspace view preferences from main, 34 focused unit tests passed. A fresh phone browser restored the saved project filter from the server.
 The screenshot pairs and reviewer links are recorded in work order 08 and the PR.
 
 ## Risks
