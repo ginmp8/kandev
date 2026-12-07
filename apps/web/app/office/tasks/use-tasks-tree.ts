@@ -152,7 +152,7 @@ export function getExpandableTaskIds(tasks: OfficeTask[]): Set<string> {
   return expandableIds;
 }
 
-export function buildTaskTreeNodes({
+export function buildTaskTree({
   tasks,
   filters,
   sortField,
@@ -164,7 +164,7 @@ export function buildTaskTreeNodes({
 }: UseIssuesTreeOptions & {
   statusOrder: Record<string, number>;
   priorityOrder: Record<string, number>;
-}): FlatTaskNode[] {
+}): { orderedTasks: OfficeTask[]; flatNodes: FlatTaskNode[] } {
   const filtered = filterOfficeTasks(tasks, filters);
   const sortCtx: SortContext = {
     field: sortField,
@@ -172,10 +172,13 @@ export function buildTaskTreeNodes({
     statusOrder,
     priorityOrder,
   };
-  const sorted = [...filtered].sort((a, b) => compareIssues(a, b, sortCtx));
+  const sorted = filtered.sort((a, b) => compareIssues(a, b, sortCtx));
 
   if (!nestingEnabled) {
-    return sorted.map((task) => ({ task, level: 0, hasChildren: false }));
+    return {
+      orderedTasks: sorted,
+      flatNodes: sorted.map((task) => ({ task, level: 0, hasChildren: false })),
+    };
   }
 
   const sortedIds = new Set(sorted.map((task) => task.id));
@@ -223,10 +226,10 @@ export function buildTaskTreeNodes({
     }
   }
 
-  return result;
+  return { orderedTasks: sorted, flatNodes: result };
 }
 
-export function useIssuesTree(opts: UseIssuesTreeOptions): FlatTaskNode[] {
+export function useTaskTree(opts: UseIssuesTreeOptions) {
   const { tasks, filters, sortField, sortDir, nestingEnabled, expandedIds } = opts;
   const meta = useAppStore((s) => s.office.meta);
 
@@ -245,7 +248,7 @@ export function useIssuesTree(opts: UseIssuesTreeOptions): FlatTaskNode[] {
   }, [meta]);
 
   return useMemo(() => {
-    return buildTaskTreeNodes({
+    return buildTaskTree({
       tasks,
       filters,
       sortField,
