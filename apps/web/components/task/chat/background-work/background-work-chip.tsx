@@ -368,6 +368,11 @@ function InspectionDrawer({
           loadError={work.loadError}
           onRetry={work.fetchWorkloads}
           onAction={work.executeAction}
+          turnProcessGroupHandlesByWorkId={work.turnProcessGroupHandlesByWorkId}
+          unreportedTurnProcessGroupWorkIds={work.unreportedTurnProcessGroupWorkIds}
+          turnProcessGroupStatus={work.turnProcessGroupStatus}
+          turnProcessGroupHoldRevision={work.turnProcessGroupHoldRevision}
+          onRefresh={work.fetchWorkloads}
           initialWorkId={initialWorkId}
           onBackToSummary={onBackToSummary}
           onClose={onClose}
